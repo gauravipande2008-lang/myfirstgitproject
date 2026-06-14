@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #0c0a09;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.1), transparent 32rem),
+    linear-gradient(315deg, rgba(251, 191, 36, 0.08), transparent 30rem),
+    #0c0a09;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@layer components {
+  .metric-card,
+  .tool-panel {
+    @apply rounded-lg border border-stone-800 bg-stone-900/80 shadow-2xl shadow-black/20;
+  }
+
+  .metric-card {
+    @apply min-h-40 p-5;
+  }
+
+  .tool-panel {
+    @apply p-5 sm:p-6;
+  }
+
+  .primary-action,
+  .secondary-action {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:ring-offset-2 focus:ring-offset-stone-950;
+  }
+
+  .primary-action {
+    @apply bg-emerald-300 text-stone-950 hover:bg-emerald-200;
+  }
+
+  .secondary-action {
+    @apply border border-stone-700 bg-stone-950 text-stone-100 hover:border-emerald-300/60 hover:text-emerald-200;
+  }
+
+  .input-area {
+    @apply min-h-56 w-full resize-y rounded-lg border border-stone-700 bg-stone-950 px-4 py-4 text-sm leading-7 text-stone-100 outline-none transition placeholder:text-stone-600 focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/25;
+  }
+
+  .slider {
+    @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-stone-800 accent-emerald-300;
+  }
+
+  .slider::-webkit-slider-thumb {
+    @apply h-5 w-5 appearance-none rounded-full border-2 border-stone-950 bg-emerald-300;
+  }
+
+  .slider::-moz-range-thumb {
+    @apply h-5 w-5 rounded-full border-2 border-stone-950 bg-emerald-300;
+  }
+
+  .empty-state {
+    @apply grid min-h-56 place-items-center rounded-lg border border-dashed border-stone-700 bg-stone-950/50 p-8 text-center text-sm leading-6 text-stone-500;
+  }
+
+  .empty-state svg {
+    @apply mb-3 text-emerald-300;
+  }
+
+  .flag-row {
+    @apply flex min-h-14 items-center justify-between gap-3 rounded-lg border border-stone-800 bg-stone-950/60 px-4 py-3 text-sm;
+  }
+
+  .flag-row span {
+    @apply min-w-0 break-words font-semibold text-stone-200;
+  }
+
+  .flag-row strong {
+    @apply shrink-0 rounded-lg bg-amber-300/10 px-2 py-1 text-xs font-black text-amber-200;
+  }
+
+  .log-row {
+    @apply flex min-h-16 w-full items-center justify-between gap-4 rounded-lg border border-stone-800 bg-stone-950/60 px-4 py-3 text-left transition hover:border-emerald-300/40 hover:bg-stone-900;
+  }
+
+  .log-row span {
+    @apply grid gap-1;
+  }
+
+  .log-row small {
+    @apply text-xs font-semibold text-stone-500;
+  }
+
+  .log-row b {
+    @apply rounded-lg bg-stone-800 px-3 py-1 text-sm text-stone-100;
+  }
+}
